@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="self-service" id="ss-1">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t1" value="Abstraction layers — each removes choices, adds opinion" style="text;html=1;fontStyle=1;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1" value="Catalog entry — form / YAML&#10;(developer-facing, no HCL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="420" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="Golden-path blueprint (Terragrunt)&#10;composes wrapper modules + defaults" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="360" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="Org wrapper modules (versioned)&#10;guardrails + safe defaults baked in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="100" y="230" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="Vetted upstream / custom Terraform&#10;the actual resources" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="130" y="310" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="scaffolds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="l1" target="l2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="d2" value="sources" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="l2" target="l3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="d3" value="wraps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="l3" target="l4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Flow -->
+        <mxCell id="t2" value="What a developer actually does" style="text;html=1;fontStyle=1;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry x="560" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="Dev fills catalog / Issue form&#10;('payments-api' needs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="560" y="70" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Automation generates&#10;Terragrunt config PR in live-bu-x" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="CI: plan + policy gate&#10;posts plan to PR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="230" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="CODEOWNER reviews generated plan&#10;→ merge → auto-apply Dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="310" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="Promote Staging → Prod (approval gates)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="560" y="390" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ff1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ff2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ff3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ff4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="note" value="The developer answers ~3 business questions; the platform emits correct, pinned, guardrailed Terragrunt. No backend block, IAM policy, or provider config — and the infra is compliant by construction." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="480" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

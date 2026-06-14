@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="oidc-auth" id="oidc-1">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t1" value="OIDC federation — zero long-lived credentials" style="text;html=1;fontStyle=1;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="job" value="GitHub Actions job&#10;(live-bu-a, env=prod)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="idp" value="GitHub OIDC Provider&#10;issues signed JWT&#10;(claims: repo, ref, environment)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="280" y="65" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sts" value="AWS STS (Prod account)&#10;AssumeRoleWithWebIdentity&#10;validate trust policy conditions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="560" y="65" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aws" value="AWS APIs&#10;terraform apply" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="850" y="70" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a1" value="request token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="job" target="idp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" value="JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="idp" target="sts"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" value="short-lived creds (~1h)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="sts" target="aws"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Separation illustration -->
+        <mxCell id="t2" value="Why Dev / Staging / Prod cannot cross" style="text;html=1;fontStyle=1;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="devjob" value="Dev job&#10;sub: …:environment:dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="prdjob" value="Prod job&#10;sub: …:environment:prod, ref:main" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="devrole" value="Dev account&#10;gha-apply-role-dev&#10;(trusts env:dev only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="420" y="265" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="prdrole" value="Prod account&#10;gha-apply-role-prod&#10;(trusts env:prod + ref:main)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="420" y="360" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="claims match → ALLOW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="prdjob" target="prdrole"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="s2" value="sub ≠ env:prod → DENIED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="devjob" target="prdrole"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="s3" value="ALLOW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="devjob" target="devrole"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="note" value="Trust policy conditions on the OIDC sub claim (repo + environment, + ref:main for Prod). A Dev token can never satisfy the Prod role → separation is IAM-enforced, not convention. Plan uses a read-only role; apply uses a separate write role." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="270" width="360" height="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

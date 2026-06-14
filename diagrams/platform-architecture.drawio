@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="platform-architecture" id="arch-1">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- GitHub container -->
+        <mxCell id="gh" value="GitHub (xyz-org)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;verticalAlign=top;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1020" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="mod" value="terraform-modules&#10;(versioned)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="100" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf" value="github-workflows&#10;(reusable CI/CD)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="100" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="af" value="account-factory&#10;(Control Tower + AFT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cat" value="platform-catalog&#10;(self-service)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="100" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lba" value="live-bu-a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="790" y="90" width="110" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lbb" value="live-bu-b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="790" y="134" width="110" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lbn" value="live-bu-… (50+)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="112" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Organization container -->
+        <mxCell id="org" value="AWS Organization — governed by Control Tower" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;verticalAlign=top;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="1020" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="Core / shared accounts (created once)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbfbf0;strokeColor=#b5b58a;verticalAlign=top;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="360" width="960" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt" value="Management&#10;Orgs · SCPs · Account Factory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="85" y="400" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="log" value="Log Archive&#10;CloudTrail · Config (WORM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="270" y="400" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aud" value="Audit / Security&#10;GuardDuty · Security Hub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="455" y="400" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="net" value="Network Hub&#10;Transit GW · central egress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="640" y="400" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ssvc" value="Shared Services&#10;ECR · golden AMIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="825" y="400" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- BU A -->
+        <mxCell id="bua" value="Business Unit A (shared-nothing)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8f0;strokeColor=#d79b00;verticalAlign=top;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="510" width="460" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="adev" value="Dev account&#10;VPC · state · roles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="90" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="astg" value="Staging account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="235" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aprd" value="Prod account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- BU B -->
+        <mxCell id="bub" value="Business Unit B (shared-nothing)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8f0;strokeColor=#d79b00;verticalAlign=top;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="510" width="460" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="bdev" value="Dev account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="580" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="bstg" value="Staging account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="725" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="bprd" value="Prod account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="870" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" value="version-pinned source" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="mod" target="lba">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="workflow_call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="wf" target="lba">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="scaffolds config PR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="cat" target="lba">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="OIDC assume role (no static keys)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#82b366;fontStyle=1;" edge="1" parent="1" source="lba" target="bua">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="OIDC assume role" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="lbb" target="bub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="vends accounts + baseline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#d6b656;fontStyle=1;" edge="1" parent="1" source="af" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="SCP guardrails" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="core" target="bua">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="TGW attach / central egress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="net" target="bub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

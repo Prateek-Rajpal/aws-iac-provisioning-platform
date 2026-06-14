@@ -1,0 +1,39 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="account-onboarding" id="onb-1">
+    <mxGraphModel dx="1200" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t1" value="New BU onboarding — account-as-code (Control Tower + AFT)" style="text;html=1;fontStyle=1;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="600" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a" value="1. PR to account-factory&#10;add BU-G request&#10;(OU, emails, CIDR, cost-center)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="2. AFT pipeline vends&#10;Dev / Staging / Prod accounts&#10;into the BU's OU" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="3. AFT customizations apply baseline&#10;VPC · logging · GuardDuty · Security Hub&#10;IAM baseline · KMS · OIDC provider + roles&#10;+ SCP guardrails attached" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="75" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="4. Bootstrap live-bu-g repo&#10;from template&#10;(env folders, pinned versions, CI callers)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="840" y="80" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="5. BU team adds app stacks,&#10;opens PRs, deploys via&#10;shared reusable workflows" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="840" y="240" width="210" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="x1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="x2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="x3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="x4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="note" value="Onboarding effort is FLAT, not linear: BU #51 ≈ BU #2. The baseline, CI, and modules are all inherited — a new BU's unique config is tens of lines of overrides." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="740" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

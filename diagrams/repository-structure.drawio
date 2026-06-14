@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="repository-structure" id="repo-1">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Platform-owned column -->
+        <mxCell id="pgrp" value="Platform Engineering owns" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="300" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="mod" value="terraform-modules&#10;semver tags (vX.Y.Z)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="100" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wf" value="github-workflows&#10;reusable @vN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="180" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="af" value="account-factory&#10;Control Tower + AFT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="260" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cat" value="platform-catalog&#10;self-service templates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="340" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- BU-owned column -->
+        <mxCell id="bgrp" value="BU DevOps teams own" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="60" width="300" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="lba" value="live-bu-a&#10;Terragrunt config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="670" y="110" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lbb" value="live-bu-b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="670" y="200" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lbn" value="live-bu-N  (50+)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="290" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges between columns -->
+        <mxCell id="e1" value="?ref=vX.Y.Z" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="mod" target="lba">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="workflow_call @v2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="wf" target="lbb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="bootstraps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="af" target="lbn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="generates PRs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="cat" target="lba">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Ownership / merge note -->
+        <mxCell id="note" value="Merge policy:&#10;• Dev / Staging → BU team&#10;• Prod → platform + BU (2 CODEOWNERS, author-excluded)&#10;Releasing a module never forces a BU to upgrade — each BU controls its pins (Renovate PRs)." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="510" width="900" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
